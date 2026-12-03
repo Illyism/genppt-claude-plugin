@@ -1,0 +1,38 @@
+{
+  "$schema": "https://code.claude.com/schemas/marketplace.json",
+  "name": "genppt",
+  "description": "Official GenPPT plugin for Claude Code and Claude Desktop. Turn prompts, codebases, PRDs, PDFs, and notes into designed PowerPoint (.pptx) decks and carousels via the GenPPT remote MCP server.",
+  "metadata": {
+    "description": "Official GenPPT plugin for Claude Code and Claude Desktop. Generate, revise, and export designed PowerPoint (.pptx) decks and social carousels."
+  },
+  "owner": {
+    "name": "GenPPT",
+    "email": "support@genppt.com",
+    "url": "https://genppt.com"
+  },
+  "plugins": [
+    {
+      "name": "genppt",
+      "source": "./",
+      "description": "Create, revise, and export designed PowerPoint (.pptx), PDF, and carousel decks from Claude Code and Claude Desktop using the GenPPT remote MCP server and claude-powerpoint skill.",
+      "author": {
+        "name": "GenPPT",
+        "email": "support@genppt.com",
+        "url": "https://genppt.com"
+      },
+      "homepage": "https://genppt.com/claude-powerpoint",
+      "repository": "https://github.com/Illyism/genppt-claude-plugin",
+      "license": "MIT",
+      "keywords": [
+        "powerpoint",
+        "pptx",
+        "slides",
+        "presentation",
+        "claude-powerpoint",
+        "carousel",
+        "mcp",
+        "genppt"
+      ]
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 ---
 description: Generate a designed 16:9 PowerPoint (.pptx) presentation from a topic, local files, or repository context via GenPPT MCP
-argument-hint: [topic, file path, or brief]
+argument-hint: "[topic, file path, or brief]"
 ---
 
 # Create a PowerPoint Deck with GenPPT

@@ -1,6 +1,6 @@
 ---
 description: Generate a designed LinkedIn, Instagram, or TikTok carousel deck via GenPPT MCP
-argument-hint: [platform: linkedin|instagram|tiktok] [topic or thread]
+argument-hint: "[platform: linkedin|instagram|tiktok] [topic or thread]"
 ---
 
 # Create a Social Carousel with GenPPT

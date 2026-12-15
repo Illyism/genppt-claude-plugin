@@ -1,6 +1,6 @@
 ---
 description: Export an existing GenPPT presentation to PowerPoint (.pptx), native Editable PowerPoint, PDF, or slide images
-argument-hint: [deck-id or search term] [pptx|editable_pptx|pdf|images]
+argument-hint: "[deck-id or search term] [pptx|editable_pptx|pdf|images]"
 ---
 
 # Export a GenPPT Deck

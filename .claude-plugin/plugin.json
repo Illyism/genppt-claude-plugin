@@ -1,9 +1,13 @@
 {
   "name": "genppt",
+  "displayName": "GenPPT",
   "description": "Create, revise, and export designed PowerPoint (.pptx), PDF, and carousel decks from Claude Code and Claude Desktop using the GenPPT remote MCP server and claude-powerpoint skill.",
   "version": "1.0.0",
   "icon": "./.claude-plugin/icon.png",
   "privacyPolicyUrl": "https://genppt.com/blog/privacy-policy",
+  "supportUrl": "https://genppt.com/contact",
+  "documentationUrl": "https://genppt.com/docs/mcp",
+  "termsOfServiceUrl": "https://genppt.com/blog/terms-of-service",
   "mcpServers": "./.mcp.json",
   "author": {
     "name": "GenPPT",

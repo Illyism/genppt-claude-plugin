@@ -7,7 +7,7 @@ description: Research trending topics and design portrait social carousels and s
 
 Use this skill when the user wants a multi-slide social post: a LinkedIn PDF carousel, Instagram carousel, X portrait slideshow, TikTok Photo Mode deck, or trending topic ideas to turn into slides.
 
-Explicit user instructions always take priority over the defaults below (including aspect ratio, slide count, visual style, and tone).
+Explicit user instructions always take priority over the defaults below (including aspect ratio, slide count, visual style, and tone). For platform layout safe zones and curated art-direction recipes, read `./references/visual-styles.md`.
 
 ## Aspect Ratio Guide
 
@@ -30,8 +30,8 @@ Match the user's target platform unless they specify another ratio:
 - Write `4-10` focused slides (or the exact count the user asked for, up to `25`):
   - Slide 1: bold 4-8 word cover headline with no subtitle paragraph.
   - Remaining slides: one crisp headline and at most one short supporting sentence. One idea per slide, no repeated numbers, no em dashes.
-  - Give every slide concrete visual direction in `visual`, plus `screenshotUrl` (live public webpage), `imageUrl` (user-provided image), or `unsplashQuery` (real photo scene) where appropriate. Never fabricate image URLs.
-- Call `genppt_create_slideshow` with `title`, `thesis`, `aspectRatio`, optional `artDirection`, and `slides[]`.
+  - Give every slide concrete visual direction in `visual`, plus `screenshotUrl` (live public webpage), `imageUrl` (user-provided image), `referenceFiles` (brand logos or visual references attached in chat), or `unsplashQuery` (real photo scene) where appropriate. Never fabricate image URLs.
+- Call `genppt_create_slideshow` with `title`, `thesis`, `aspectRatio`, optional `artDirection`, optional `files` / `referenceFiles`, and `slides[]`.
 
 ### 3. Inspect, revise, and export
 
@@ -41,10 +41,10 @@ Match the user's target platform unless they specify another ratio:
 - Export in the right deliverable format via `genppt_export_deck({ deckId, format, sendEmail: false })`:
   - `"pdf"` for LinkedIn document carousels.
   - `"images"` for a ZIP of individual slide PNGs (Instagram, X, TikTok).
-  - `"pptx"` if the user also wants a PowerPoint deck.
+  - `"pptx"` or `"editable_pptx"` if the user also wants a PowerPoint deck.
 
 ## Boundaries
 
-- Do not read local files from disk paths; ask for pasted text or public `https://` URLs.
-- Do not attempt purchases, plan upgrades, or billing checkout actions. For plan details, point users to `https://genppt.com/pricing`.
+- Uploaded chat files work via `files` / `referenceFiles`; raw local disk path strings (like `/Users/.../notes.pdf`) cannot be read from disk. Ask the user to attach the file in chat, paste the text, or provide a public `https://` URL.
+- Do not attempt purchases, plan changes, or billing actions inside chat. For plan details, point users to `https://genppt.com/pricing`.
 - Never claim a post has been published to LinkedIn, X, Instagram, or TikTok; GenPPT creates and exports slide decks only.

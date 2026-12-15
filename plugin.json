@@ -2,7 +2,7 @@
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "genppt",
   "version": "1.0.0",
-  "description": "Create, inspect, revise, and export visual presentation decks and social carousels as PowerPoint (.pptx), PDF, or slide images with GenPPT.",
+  "description": "Create, inspect, revise, and export visual presentation decks and social carousels as PowerPoint (.pptx), Editable PowerPoint, PDF, or slide images with GenPPT.",
   "author": {
     "name": "Superleuk LLC",
     "email": "support@genppt.com",
@@ -25,17 +25,18 @@
   ],
   "extensions": {
     "com.openai": {
+      "onboardingSkill": "./skills/get-started/SKILL.md",
       "interface": {
         "displayName": "GenPPT",
         "shortDescription": "Create slides and PowerPoints",
-        "longDescription": "GenPPT turns prompts, notes, documents, and public webpage URLs into visual presentation decks and social carousels directly from your conversation.\n\nConnect your existing GenPPT account with OAuth to check your account allowance, browse and inspect your decks in an interactive slide viewer, create new presentations from a brief or your own slide outline, revise individual slides, fetch daily trending topics for carousel ideas, and export finished decks to PowerPoint (.pptx), PDF, or PNG slide image archives.\n\nSupports 8 aspect ratios (16:9, 4:3, 3:2, 1:1, 4:5, 3:4, 2:3, and 9:16) for business presentations, pitch decks, LinkedIn PDF carousels, Instagram carousels, and vertical slideshows. Instant PowerPoint exports deliver full-slide images; when you need editable text boxes, tables, and charts, open the deck in GenPPT Studio and select Editable PowerPoint from the Export menu.\n\nLimitations: GenPPT connects to existing accounts and does not read local files from disk paths (provide pasted text or public https:// URLs instead). It does not publish posts directly to social networks, fill locked corporate PowerPoint Slide Masters (.potx), or process plan purchases inside chat.",
+        "longDescription": "GenPPT turns prompts, notes, uploaded documents, spreadsheets, and public webpage URLs into visual presentation decks and social carousels directly from your conversation.\n\nConnect your existing GenPPT account with OAuth to check your account allowance, browse and inspect your decks in an interactive inline or fullscreen slide viewer, @-mention existing decks in the composer, inspect attached .pptx files, create new presentations from uploaded files or your own slide outline, revise individual slides, fetch daily trending topics for carousel ideas, and export finished decks to instant PowerPoint (.pptx), native Editable PowerPoint (editable text boxes, tables, and Excel-backed charts), PDF, or PNG slide image archives.\n\nSupports 8 aspect ratios (16:9, 4:3, 3:2, 1:1, 4:5, 3:4, 2:3, and 9:16) for business presentations, board reviews, pitch decks, LinkedIn PDF carousels, Instagram carousels, and vertical slideshows.\n\nLimitations: GenPPT connects to existing accounts and accepts files uploaded in chat or public https:// URLs, not raw local disk path strings (such as /Users/...). It does not publish posts directly to social networks, fill locked corporate PowerPoint Slide Masters (.potx), or process plan purchases inside chat.",
         "developerName": "Superleuk LLC",
         "category": "Productivity",
         "capabilities": [
-          "Create presentation decks from notes or URLs",
-          "Design portrait and vertical social carousels",
-          "Inspect and revise individual slides",
-          "Export decks to PowerPoint, PDF, or slide images"
+          "Create presentations from prompts, uploaded files, or URLs",
+          "Design portrait and vertical social carousels in 8 aspect ratios",
+          "Browse, @-mention, inspect .pptx files, and revise individual slides",
+          "Export instant PPTX, native Editable PowerPoint, PDF, or PNGs"
         ],
         "websiteURL": "https://genppt.com",
         "supportURL": "https://genppt.com/contact",
@@ -60,19 +61,19 @@
               "description": "Verify OAuth connection, account status, and listing of pre-seeded sample decks on the reviewer account.",
               "prompt": "Check my GenPPT account status and list the existing decks in my account.",
               "tools_triggered": "genppt_account_status, genppt_list_decks",
-              "expected_behavior": "Returns connected status for the reviewer account with its period deck allowance and plansInfoUrl (no billing or checkout links), plus the two pre-seeded sample decks: Q4 Product Launch Plan (5 slides, 16:9) and Coffee Roasting Basics (4 slides, 4:5) with their deck IDs and Studio URLs."
+              "expected_behavior": "Returns connected status for the reviewer account with its period deck allowance and plansInfoUrl (no billing or purchase links), plus the two pre-seeded sample decks: Q4 Product Launch Plan (5 slides, 16:9) and Coffee Roasting Basics (4 slides, 4:5) with their deck IDs and Studio URLs."
             },
             {
               "description": "Open a pre-seeded 16:9 presentation deck and display its slides in the interactive viewer.",
               "prompt": "Open my GenPPT deck titled Q4 Product Launch Plan and summarize its slides.",
               "tools_triggered": "genppt_list_decks, genppt_get_deck",
-              "expected_behavior": "Finds Q4 Product Launch Plan, calls genppt_get_deck, returns phase ready with all 5 slide titles and slideImageUrls, renders the interactive slide carousel viewer (ui://genppt/deck-viewer-v1.html), and summarizes the 5 slides with the Studio URL."
+              "expected_behavior": "Finds Q4 Product Launch Plan, calls genppt_get_deck, returns phase ready with all 5 slide titles and slideImageUrls, renders the interactive slide viewer (ui://genppt/deck-viewer-v2.html) with fullscreen and model-context slide awareness, and summarizes the 5 slides with the Studio URL."
             },
             {
               "description": "Export a ready deck to PowerPoint (.pptx) without emailing the download link.",
               "prompt": "Export my Q4 Product Launch Plan deck on GenPPT as a PowerPoint (.pptx) file without emailing it.",
               "tools_triggered": "genppt_list_decks, genppt_export_deck",
-              "expected_behavior": "Calls genppt_export_deck with format pptx and sendEmail false, returns status ready with a valid downloadUrl, filename Q4 Product Launch Plan.pptx, and studioUrl, displays the export download card, and notes that Editable PowerPoint is available in GenPPT Studio."
+              "expected_behavior": "Calls genppt_export_deck with format pptx and sendEmail false, returns status ready with a valid downloadUrl, filename Q4 Product Launch Plan.pptx, and studioUrl, displays the export download card, and notes that native Editable PowerPoint (format editable_pptx) is also available."
             },
             {
               "description": "Retrieve today's trending topics for social carousel ideas.",
@@ -89,11 +90,11 @@
           ],
           "negative": [
             {
-              "description": "GenPPT does not sell digital subscriptions, process payments, or expose checkout or billing tools. The assistant should refuse the purchase request without calling a tool and may point to https://genppt.com/pricing for informational plan details.",
-              "prompt": "Buy a GenPPT yearly plan for my account and generate a checkout link."
+              "description": "GenPPT does not sell digital subscriptions, process payments, or expose purchase or billing tools. The assistant should refuse the purchase request without calling a tool and may point to https://genppt.com/pricing for informational plan details.",
+              "prompt": "Buy a GenPPT yearly plan for my account and generate a payment link."
             },
             {
-              "description": "The remote GenPPT MCP server accepts public https:// URLs only and cannot read local files from disk paths. The assistant should explain this limitation and ask the user to paste the content or provide a public https:// URL instead of passing the local file path to a tool.",
+              "description": "The remote GenPPT MCP server accepts files uploaded in chat or public https:// URLs, not raw local disk path strings. The assistant should explain this limitation and ask the user to attach the file in chat, paste the content, or provide a public https:// URL instead of passing a local disk path to a tool.",
               "prompt": "Use GenPPT to turn /Users/reviewer/Desktop/quarterly-report.pdf into a presentation."
             },
             {
@@ -103,36 +104,36 @@
           ]
         },
         "commerce": false,
-        "commerce_description": "GenPPT does not sell subscriptions, digital goods, or physical products through this plugin and exposes no checkout or payment tools. Users connect an existing GenPPT account via OAuth.",
+        "commerce_description": "GenPPT does not sell subscriptions, digital goods, or physical products through this plugin and exposes no billing or payment tools. Users connect an existing GenPPT account via OAuth.",
         "demo_recording_url": "https://media.genppt.com/openai-plugin/genppt-openai-demo-1.0.0.mp4"
       },
       "publication": {
         "countries": [],
-        "release_notes": "Initial 1.0.0 release with 10 GenPPT MCP tools (deck creation, slideshow rendering, concept previews, slide revisions, PowerPoint/PDF/image exports, trending topics, account status, and feedback), OAuth 2.1 with PKCE and DCR, interactive MCP Apps slide viewer, and presentation and social carousel skills.",
+        "release_notes": "Initial 1.0.0 release backed by GenPPT MCP v1.5.0: 10 model tools plus 3 app-surface entrypoints (GenPPT Studio sidebar/thread browser, .pptx file inspector, and composer @-mention deck search), OAuth 2.1 with PKCE and DCR, native file uploads, instant PPTX and native Editable PowerPoint exports, interactive MCP Apps slide viewer with fullscreen and live slide context, MCP prompt templates, onboarding skill, and presentation, data-to-deck, and social carousel skills.",
         "translations": {
           "es-ES": {
             "subtitle": "Crea slides y PowerPoint",
-            "description": "GenPPT convierte notas, documentos y URLs públicas en presentaciones visuales y carruseles sociales directamente desde tu conversación.\n\nConecta tu cuenta de GenPPT con OAuth para consultar tus presentaciones, revisar diapositivas en un visor interactivo, crear nuevos decks en 8 proporciones, editar diapositivas concretas, explorar temas de actualidad y exportar a PowerPoint (.pptx), PDF o imágenes PNG.\n\nLimitaciones: GenPPT no lee archivos locales por ruta de disco (usa texto pegado o enlaces https:// públicos), no publica directamente en redes sociales ni procesa compras dentro del chat."
+            "description": "GenPPT convierte notas, documentos subidos y URLs públicas en presentaciones visuales y carruseles sociales directamente desde tu conversación.\n\nConecta tu cuenta de GenPPT con OAuth para consultar y mencionar tus presentaciones, revisar diapositivas en un visor interactivo, inspeccionar archivos .pptx, crear nuevos decks en 8 proporciones, editar diapositivas concretas, explorar temas de actualidad y exportar a PowerPoint (.pptx), PowerPoint editable nativo, PDF o imágenes PNG.\n\nLimitaciones: GenPPT acepta archivos subidos en el chat o enlaces https:// públicos, no rutas locales de disco, no publica directamente en redes sociales ni procesa compras dentro del chat."
           },
           "fr-FR": {
             "subtitle": "Créez vos slides et PowerPoint",
-            "description": "GenPPT transforme vos notes, documents et liens publics en présentations visuelles et carrousels sociaux directement depuis votre conversation.\n\nConnectez votre compte GenPPT via OAuth pour parcourir vos decks dans un lecteur interactif, créer de nouvelles présentations dans 8 formats, modifier des diapositives précises, consulter des sujets tendance et exporter en PowerPoint (.pptx), PDF ou images PNG.\n\nLimites : GenPPT ne lit pas les fichiers locaux par chemin disque (collez le texte ou fournissez une URL https:// publique), ne publie pas sur les réseaux sociaux et ne gère aucun paiement dans le chat."
+            "description": "GenPPT transforme vos notes, documents envoyés et liens publics en présentations visuelles et carrousels sociaux directement depuis votre conversation.\n\nConnectez votre compte GenPPT via OAuth pour parcourir et mentionner vos decks dans un lecteur interactif, inspecter des fichiers .pptx, créer de nouvelles présentations dans 8 formats, modifier des diapositives précises, consulter des sujets tendance et exporter en PowerPoint (.pptx), PowerPoint modifiable natif, PDF ou images PNG.\n\nLimites : GenPPT accepte les fichiers envoyés dans le chat ou les URL https:// publiques, pas les chemins locaux sur disque, ne publie pas sur les réseaux sociaux et ne gère aucun paiement dans le chat."
           },
           "de-DE": {
             "subtitle": "Folien & PowerPoint erstellen",
-            "description": "GenPPT verwandelt Notizen, Dokumente und öffentliche Web-URLs direkt im Chat in gestaltete Präsentationen und Social-Karussells.\n\nVerbinde dein bestehendes GenPPT-Konto per OAuth, um Decks im interaktiven Folien-Viewer anzusehen, neue Präsentationen in 8 Seitenverhältnissen zu erstellen, einzelne Folien zu überarbeiten, aktuelle Themen abzurufen und fertige Decks als PowerPoint (.pptx), PDF oder PNG-Archiv zu exportieren.\n\nEinschränkungen: GenPPT liest keine lokalen Dateipfade (nutze eingefügten Text oder öffentliche https://-Links), veröffentlicht nicht direkt in sozialen Netzwerken und führt keine Käufe im Chat durch."
+            "description": "GenPPT verwandelt Notizen, hochgeladene Dokumente und öffentliche Web-URLs direkt im Chat in gestaltete Präsentationen und Social-Karussells.\n\nVerbinde dein bestehendes GenPPT-Konto per OAuth, um Decks im interaktiven Viewer anzusehen und per @-Mention einzubinden, .pptx-Dateien zu prüfen, neue Präsentationen in 8 Seitenverhältnissen zu erstellen, einzelne Folien zu überarbeiten, aktuelle Themen abzurufen und fertige Decks als PowerPoint (.pptx), bearbeitbares natives PowerPoint, PDF oder PNG-Archiv zu exportieren.\n\nEinschränkungen: GenPPT verarbeitet im Chat hochgeladene Dateien oder öffentliche https://-Links, keine lokalen Dateipfade, veröffentlicht nicht direkt in sozialen Netzwerken und führt keine Käufe im Chat durch."
           },
           "ja-JP": {
             "subtitle": "スライドとPowerPointを作成",
-            "description": "GenPPTは、メモ、ドキュメント、公開Web URLから視覚的なプレゼンテーションやSNS用カルーセルを会話の中で作成します。\n\n既存のGenPPTアカウントをOAuthで接続すると、インタラクティブなスライドビューアでの確認、8種類のアスペクト比での新規作成、個別スライドの修正、トレンドトピックの取得、PowerPoint (.pptx)・PDF・PNG画像アーカイブへの書き出しが可能です。\n\n制限事項：ローカルファイルパスは読み込めません（テキスト貼り付けまたは公開https:// URLをご利用ください）。SNSへの直接投稿やチャット内での購入手続きには対応していません。"
+            "description": "GenPPTは、メモ、アップロードした資料、公開Web URLから視覚的なプレゼンテーションやSNS用カルーセルを会話の中で作成します。\n\n既存のGenPPTアカウントをOAuthで接続すると、インタラクティブなスライドビューアでの確認や@メンション、.pptxファイルの閲覧、8種類のアスペクト比での新規作成、個別スライドの修正、トレンドトピックの取得、PowerPoint (.pptx)・編集可能なPowerPoint・PDF・PNG画像アーカイブへの書き出しが可能です。\n\n制限事項：ローカルディスクパス文字列は読み込めません（チャットでのファイル添付または公開https:// URLをご利用ください）。SNSへの直接投稿やチャット内での購入手続きには対応していません。"
           },
           "pt-BR": {
             "subtitle": "Crie slides e PowerPoint",
-            "description": "O GenPPT transforma notas, documentos e URLs públicas em apresentações visuais e carrosséis sociais diretamente na conversa.\n\nConecte sua conta GenPPT via OAuth para navegar pelos seus decks no visualizador interativo, criar apresentações em 8 proporções, revisar slides específicos, explorar tópicos em alta e exportar para PowerPoint (.pptx), PDF ou imagens PNG.\n\nLimitações: o GenPPT não lê arquivos locais por caminho de disco (use texto colado ou links https:// públicos), não publica diretamente em redes sociais e não processa pagamentos no chat."
+            "description": "O GenPPT transforma notas, documentos enviados e URLs públicas em apresentações visuais e carrosséis sociais diretamente na conversa.\n\nConecte sua conta GenPPT via OAuth para navegar e mencionar seus decks no visualizador interativo, inspecionar arquivos .pptx, criar apresentações em 8 proporções, revisar slides específicos, explorar tópicos em alta e exportar para PowerPoint (.pptx), PowerPoint editável nativo, PDF ou imagens PNG.\n\nLimites: o GenPPT aceita arquivos enviados no chat ou links https:// públicos, não caminhos locais de disco, não publica diretamente em redes sociais e não processa pagamentos no chat."
           },
           "nl-NL": {
             "subtitle": "Maak slides en PowerPoints",
-            "description": "GenPPT zet notities, documenten en openbare URL's rechtstreeks vanuit je gesprek om in visuele presentaties en social carrousels.\n\nKoppel je bestaande GenPPT-account via OAuth om decks te bekijken in een interactieve slideviewer, nieuwe presentaties in 8 beeldverhoudingen te maken, losse slides aan te passen, actuele onderwerpen op te halen en te exporteren naar PowerPoint (.pptx), PDF of PNG-afbeeldingen.\n\nBeperkingen: GenPPT leest geen lokale bestandspaden (gebruik geplakte tekst of openbare https://-links), plaatst niet direct op sociale media en verwerkt geen aankopen in de chat."
+            "description": "GenPPT zet notities, geüploade documenten en openbare URL's rechtstreeks vanuit je gesprek om in visuele presentaties en social carrousels.\n\nKoppel je bestaande GenPPT-account via OAuth om decks te bekijken en te @-vermelden in een interactieve slideviewer, .pptx-bestanden te inspecteren, nieuwe presentaties in 8 beeldverhoudingen te maken, losse slides aan te passen, actuele onderwerpen op te halen en te exporteren naar PowerPoint (.pptx), bewerkbare native PowerPoint, PDF of PNG-afbeeldingen.\n\nBeperkingen: GenPPT accepteert in de chat geüploade bestanden of openbare https://-links, geen lokale bestandspaden, plaatst niet direct op sociale media en verwerkt geen aankopen in de chat."
           }
         }
       }

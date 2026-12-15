@@ -34,10 +34,10 @@ Turn prompts, local files, repositories, PRDs, PDFs, notes, or web research into
 1. After `genppt_create_slideshow`, `genppt_create_deck`, `genppt_generate_slides`, or `genppt_revise_slides`, call `genppt_get_deck(deckId, waitSeconds: 45)` until `phase === "ready"`.
 2. Show the user the finished slide URLs (`slideImageUrls`) and the Studio link (`https://genppt.com/deck/<deckId>`).
 3. If the user asks to tweak a headline, fix a number, swap a chart, or redraw one slide, call `genppt_revise_slides` with only the changed slide numbers (no need to regenerate the entire deck).
-4. Call `genppt_export_deck(deckId, format: "pptx")` to build the downloadable `.pptx` file and return `downloadUrl` (use `format: "pdf"` for LinkedIn document posts or `format: "images"` for PNG ZIPs).
-5. If the user needs native editable PowerPoint text boxes, tables, and charts inside a corporate Slide Master, point them to the **Editable PowerPoint** option inside the deck's Export menu on `genppt.com`.
+4. Call `genppt_export_deck(deckId, format: "pptx")` for an instant full-slide `.pptx`, `format: "editable_pptx"` for native editable PowerPoint text boxes, tables, and Excel-backed charts (async 5 to 10 min build; poll `genppt_get_deck` for `editablePptx.downloadUrl` or re-call `genppt_export_deck`), `format: "pdf"` for LinkedIn document posts, or `format: "images"` for PNG ZIPs.
+5. Note clearly that GenPPT does not populate locked corporate `.potx` Slide Masters.
 
 ## Auth & Plan Guardrails
 
 - If a tool reports authentication is required, guide the user to sign in via the OAuth connector prompt (or run `claude mcp login genppt`).
-- GenPPT MCP tools never initiate checkout or process payments. If a tool returns `plan_required` or `limit_reached`, explain the account limit and direct the user to `https://genppt.com/pricing` in their browser.
+- GenPPT MCP tools never process payments or purchases. If a tool returns `plan_required` or `limit_reached`, explain the account limit and direct the user to `https://genppt.com/pricing` in their browser.

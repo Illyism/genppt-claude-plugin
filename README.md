@@ -2,7 +2,7 @@
 
 Turn prompts, local files, repositories, PRDs, PDFs, and web research into designed **PowerPoint (`.pptx`)** decks, PDFs, and social carousels directly inside **ChatGPT**, **Codex**, **Claude Code**, **Claude Desktop**, and **Claude.ai**.
 
-Powered by the remote Streamable HTTP MCP server at `https://genppt.com/mcp` with **OAuth 2.1 + PKCE + Dynamic Client Registration (DCR)** one-click sign-in, an interactive **MCP Apps** slide viewer (`ui://genppt/deck-viewer-v1.html`), and `gppt_` Bearer API key support.
+Powered by the remote Streamable HTTP MCP server (`v1.5.0`) at `https://genppt.com/mcp` with **OAuth 2.1 + PKCE + Dynamic Client Registration (DCR)** one-click sign-in, interactive **MCP Apps** viewers (`ui://genppt/deck-viewer-v2.html` + `.pptx` inspector `ui://genppt/pptx-viewer-v1.html`), composer `@`-mentions, native file uploads (`openai/fileParams`), MCP prompt templates, native **Editable PowerPoint** (`editable_pptx`) exports, and `gppt_` Bearer API key support.
 
 ## Install in Claude Code (Plugin + Skill + MCP)
 
@@ -42,15 +42,19 @@ claude mcp add --transport http genppt https://genppt.com/mcp
 | Component | Purpose |
 | --- | --- |
 | `/genppt:powerpoint [topic or file]` | Read local files, repo context, or a brief and generate a designed `16:9` PowerPoint (`.pptx`) deck |
-| `/genppt:carousel [platform] [topic]` | Generate a LinkedIn (`1:1` PDF), Instagram (`4:5` PNG), or TikTok (`9:16` PNG) carousel |
-| `/genppt:export [deck] [format]` | Export any ready GenPPT deck to `.pptx`, `.pdf`, or slide images ZIP |
-| `skills/claude-powerpoint/SKILL.md` | Automatic skill guiding Claude through visual proof, concept review, single-slide revisions, and `.pptx` export |
+| `/genppt:carousel [platform] [topic]` | Generate a LinkedIn (`4:5` PDF), Instagram (`4:5` PNG), or TikTok (`9:16` PNG) carousel |
+| `/genppt:export [deck] [format]` | Export any ready GenPPT deck to instant `.pptx`, native `editable_pptx`, `.pdf`, or slide images ZIP |
+| `skills/get-started/SKILL.md` | First-run onboarding skill verifying OAuth, listing recent decks, and offering fast starter paths |
+| `skills/create-presentation/SKILL.md` | Full presentation workflow with `references/deck-blueprints.md` (Pitch, Board Review, Sales, Exec Summary) |
+| `skills/data-to-deck/SKILL.md` | Fact-checked board and QBR decks from uploaded PDFs, DOCX, XLSX, and CSV files with zero invented numbers |
+| `skills/social-carousel/SKILL.md` | Trending topic ideation and portrait carousel workflow with `references/visual-styles.md` |
+| `skills/claude-powerpoint/SKILL.md` | Claude-focused PowerPoint workflow covering local repos, concept approval, revisions, and exports |
 
 ## Why GenPPT MCP Instead of Raw `python-pptx` or Native Text Boxes?
 
 - **Zero local Python or XML setup:** Runs over remote Streamable HTTP (`https://genppt.com/mcp`) on macOS, Windows, Linux, and Claude web.
 - **No text-box overflow:** Every slide is art-directed and rendered as a complete composition rather than unmeasured OOXML rectangles.
-- **Real visual proof:** Attach live webpage screenshots (`screenshotUrl`), charts, logos (`imageUrl`), or photography (`unsplashQuery`), revise individual slides without regenerating the whole deck, and export `.pptx`, PDF, or Editable PowerPoint in Studio.
+- **Real visual proof:** Attach live webpage screenshots (`screenshotUrl`), charts, logos (`imageUrl`), or photography (`unsplashQuery`), revise individual slides without regenerating the whole deck, and export instant `.pptx`, native **Editable PowerPoint** (`editable_pptx`), PDF, or PNG archives directly from chat.
 
 ## Links
 

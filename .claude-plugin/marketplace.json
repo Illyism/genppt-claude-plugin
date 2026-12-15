@@ -1,5 +1,4 @@
 {
-  "$schema": "https://code.claude.com/schemas/marketplace.json",
   "name": "genppt",
   "description": "Official GenPPT plugin for Claude Code and Claude Desktop. Turn prompts, codebases, PRDs, PDFs, and notes into designed PowerPoint (.pptx) decks and carousels via the GenPPT remote MCP server.",
   "metadata": {

@@ -1,8 +1,8 @@
-# GenPPT Plugin for Claude Code & Claude Desktop
+# GenPPT Plugin (Agent Plugins 1.0.0, ChatGPT, Codex, Claude Code & Claude Desktop)
 
-Turn prompts, local files, repositories, PRDs, PDFs, and web research into designed **PowerPoint (`.pptx`)** decks, PDFs, and social carousels directly inside **Claude Code**, **Claude Desktop**, and **Claude.ai**.
+Turn prompts, local files, repositories, PRDs, PDFs, and web research into designed **PowerPoint (`.pptx`)** decks, PDFs, and social carousels directly inside **ChatGPT**, **Codex**, **Claude Code**, **Claude Desktop**, and **Claude.ai**.
 
-Powered by the remote Streamable HTTP MCP server at `https://genppt.com/mcp` with **OAuth 2.1 + PKCE** one-click sign-in (and `gppt_` Bearer API key support).
+Powered by the remote Streamable HTTP MCP server at `https://genppt.com/mcp` with **OAuth 2.1 + PKCE + Dynamic Client Registration (DCR)** one-click sign-in, an interactive **MCP Apps** slide viewer (`ui://genppt/deck-viewer-v1.html`), and `gppt_` Bearer API key support.
 
 ## Install in Claude Code (Plugin + Skill + MCP)
 

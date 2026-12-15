@@ -37,7 +37,7 @@ Turn prompts, local files, repositories, PRDs, PDFs, notes, or web research into
 4. Call `genppt_export_deck(deckId, format: "pptx")` to build the downloadable `.pptx` file and return `downloadUrl` (use `format: "pdf"` for LinkedIn document posts or `format: "images"` for PNG ZIPs).
 5. If the user needs native editable PowerPoint text boxes, tables, and charts inside a corporate Slide Master, point them to the **Editable PowerPoint** option inside the deck's Export menu on `genppt.com`.
 
-## Billing & Auth Guardrails
+## Auth & Plan Guardrails
 
 - If a tool reports authentication is required, guide the user to sign in via the OAuth connector prompt (or run `claude mcp login genppt`).
-- Never pass `confirmPaymentSpend: true` to `genppt_upgrade_plan` until the user explicitly agrees to the price shown by the preview call.
+- GenPPT MCP tools never initiate checkout or process payments. If a tool returns `plan_required` or `limit_reached`, explain the account limit and direct the user to `https://genppt.com/pricing` in their browser.

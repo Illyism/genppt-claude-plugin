@@ -1,0 +1,31 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "genppt": {
+      "type": "streamable-http",
+      "url": "https://genppt.com/mcp",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationUrl": "https://genppt.com/api/oauth/authorize",
+            "tokenUrl": "https://genppt.com/api/oauth/token",
+            "registrationUrl": "https://genppt.com/api/oauth/register",
+            "authorizationServerBase": "https://genppt.com",
+            "resource": "https://genppt.com/mcp",
+            "baseScopes": [
+              "openid",
+              "profile",
+              "email",
+              "offline_access",
+              "mcp:tools"
+            ],
+            "client": {
+              "mode": "dcr"
+            }
+          }
+        }
+      }
+    }
+  }
+}
